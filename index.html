@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> NexReply AI </title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <header class="header-section">
+        <div class="header-content">
+            <h1 class="main-title">NexReply AI</h1>
+            <p class="subtitle">Upload and replay chat messages</p>
+        </div>
+        <div class="status-indicator">
+            <span class="status-dot" id="statusDot"></span>
+            <span class="status-text" id="statusText">Idle</span>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+
+        <section class="panel upload-panel">
+            <div class="panel-header">
+                <h2>Upload File</h2>
+            </div>
+            <div class="panel-content">
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">📁</div>
+                    <p class="upload-text">Drop JSON file here or click</p>
+                    <input type="file" id="chatFileInput" accept=".json" hidden />
+                </div>
+                <div class="file-info">
+                    <div class="info-row">
+                        <span class="info-label">Status:</span>
+                        <span class="info-value" id="fileStatus">Not Loaded</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel console-panel">
+            <div class="panel-header">
+                <h2>Playback</h2>
+            </div>
+            <div class="panel-content">
+                <div class="console-top">
+                    <div class="controls">
+                        <button class="btn btn-play" id="playPauseBtn" disabled>
+                            <span class="btn-icon">▶</span>
+                            <span class="btn-text">Play</span>
+                        </button>
+                        <button class="btn btn-restart" id="restartBtn" disabled>
+                            <span class="btn-icon">↻</span>
+                            <span class="btn-text">Restart</span>
+                        </button>
+                    </div>
+                    <div class="message-counter">
+                        <div class="counter-value" id="messageCount">0</div>
+                        <div class="counter-label">Messages</div>
+                    </div>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="speed-controls">
+                        <span class="speed-label">Speed:</span>
+                        <button class="speed-btn" data-speed="0.5">0.5x</button>
+                        <button class="speed-btn active" data-speed="1">1x</button>
+                        <button class="speed-btn" data-speed="1.5">1.5x</button>
+                        <button class="speed-btn" data-speed="2">2x</button>
+                    </div>
+                    <div class="timeline-wrapper">
+                        <input type="range" class="timeline-slider" id="timelineSlider" min="0" max="100" value="0"
+                            disabled />
+                    </div>
+                    <div class="time-display">
+                        <span class="time-elapsed" id="currentTimeLabel">00:00</span>
+                        <span class="time-separator">/</span>
+                        <span class="time-total" id="durationLabel">00:00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="panel chat-panel">
+            <div class="panel-header">
+                <h2>Messages</h2>
+            </div>
+            <div class="panel-content">
+                <div class="chat-container" id="chatWindow">
+                    <div class="chat-placeholder">
+                        <div class="placeholder-icon">💬</div>
+                        <p class="placeholder-text">Messages will appear here</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="notification-container"></div>
+
+    <script src="./ui.js"></script>
+    <script src="./utils.js"></script>
+    <script src="./fileHandler.js"></script>
+    <script src="./player.js"></script>
+    <script src= "./main.js"></script>
+</body>
+
+</html>
